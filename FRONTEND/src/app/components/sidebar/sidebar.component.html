@@ -1,0 +1,59 @@
+<aside class="sidebar">
+  <!-- Logo + عنوان صغير -->
+  <div class="sidebar-header">
+    <img src="assets/icons/logo.png" alt="Logo" class="sidebar-logo" />
+    <div class="brand">
+      <span class="brand-title"></span>
+      <small class="brand-sub"></small>
+    </div>
+  </div>
+
+  <hr class="sidebar-separator" />
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav" aria-label="Admin navigation">
+    <ul>
+      <!-- Dashboard -->
+      <li routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <a routerLink="/admin-dashboard/dashboard">
+          <i class="fa-solid fa-house"></i>
+          <span class="nav-text">Dashboard</span>
+        </a>
+      </li>
+
+      <!-- Catégories -->
+      <li routerLinkActive="active">
+        <a routerLink="/admin-dashboard/categories">
+          <i class="fa-solid fa-folder-open"></i>
+          <span class="nav-text">Catégories</span>
+        </a>
+      </li>
+
+      <!-- Articles -->
+      <li routerLinkActive="active">
+        <a routerLink="/admin-dashboard/articles">
+          <i class="fa-solid fa-syringe"></i>
+          <span class="nav-text">Articles</span>
+        </a>
+      </li>
+
+      <!-- Fournisseurs -->
+      <li routerLinkActive="active">
+        <a routerLink="/admin-dashboard/fournisseurs">
+          <i class="fa-solid fa-truck"></i>
+          <span class="nav-text">Fournisseurs</span>
+        </a>
+      </li>
+
+      <!-- Commandes -->
+      <li routerLinkActive="active">
+        <a routerLink="/admin-dashboard/commandes">
+          <i class="fa-solid fa-box-open"></i>
+          <span class="nav-text">Commandes</span>
+          <!-- Badge للطلبات المعلّقة -->
+          <span class="badge" *ngIf="pendingCount > 0">{{ pendingCount }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>

@@ -1,0 +1,163 @@
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <!-- Header -->
+    <div class="d-flex justify-content-between mb-3">
+      <h5 class="m-0">
+        🧑‍💼 Fournisseurs 
+        <span class="badge bg-secondary">{{ filtered.length }}</span>
+      </h5>
+
+      <div class="d-flex gap-2">
+        <!-- Search -->
+        <div class="input-group">
+          <span class="input-group-text"><i class="fa fa-search"></i></span>
+          <input 
+            type="text"
+            id="searchFournisseur"
+            class="form-control"
+            placeholder="Rechercher fournisseur..."
+            [(ngModel)]="search"
+            (input)="applyFilter()"
+          />
+        </div>
+
+        <!-- Add button -->
+        <button 
+          class="btn btn-success btn-sm"
+          title="Ajouter un fournisseur"
+          (click)="openCreate()">
+          <i class="fa fa-plus me-1"></i> Ajouter
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Adresse</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of filtered; index as i">
+            <td>{{ i + 1 }}</td>
+            <td>{{ f.nom }}</td>
+            <td>{{ f.email || '-' }}</td>
+            <td>{{ f.telephone || '-' }}</td>
+            <td>{{ f.adresse || '-' }}</td>
+            <td class="text-end">
+              <!-- Edit -->
+              <button 
+                class="btn btn-sm btn-outline-primary me-2"
+                title="Modifier"
+                (click)="openEdit(f)">
+                <i class="fa fa-edit"></i>
+              </button>
+              <!-- Delete -->
+              <button 
+                class="btn btn-sm btn-outline-danger"
+                title="Supprimer"
+                (click)="remove(f.id)">
+                <i class="fa fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filtered.length === 0">
+            <td colspan="6" class="text-center text-muted">Aucun fournisseur trouvé</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div #fModal class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" (ngSubmit)="save()" [formGroup]="form">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ isEdit ? 'Modifier Fournisseur' : 'Ajouter Fournisseur' }}
+        </h5>
+        <button 
+          type="button" 
+          class="btn-close" 
+          data-bs-dismiss="modal" 
+          aria-label="Fermer">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Nom -->
+        <div class="mb-3">
+          <label for="nom" class="form-label">Nom *</label>
+          <input 
+            id="nom"
+            type="text"
+            class="form-control"
+            formControlName="nom"
+            placeholder="Nom du fournisseur"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input 
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="exemple@email.com"
+          />
+        </div>
+
+        <!-- Téléphone -->
+        <div class="mb-3">
+          <label for="telephone" class="form-label">Téléphone</label>
+          <input 
+            id="telephone"
+            type="text"
+            class="form-control"
+            formControlName="telephone"
+            placeholder="Numéro de téléphone"
+          />
+        </div>
+
+        <!-- Adresse -->
+        <div class="mb-3">
+          <label for="adresse" class="form-label">Adresse</label>
+          <input 
+            id="adresse"
+            type="text"
+            class="form-control"
+            formControlName="adresse"
+            placeholder="Adresse du fournisseur"
+          />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button 
+          type="button" 
+          class="btn btn-secondary btn-sm" 
+          data-bs-dismiss="modal">
+          Fermer
+        </button>
+        <button 
+          type="submit" 
+          class="btn btn-primary btn-sm" 
+          [disabled]="form.invalid">
+          {{ isEdit ? 'Mettre à jour' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

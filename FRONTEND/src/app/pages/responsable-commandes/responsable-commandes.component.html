@@ -1,0 +1,149 @@
+<div class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="m-0">📦 Commandes</h5>
+  </div>
+
+  <div class="card-body">
+
+    <!-- ✅ Filtres -->
+    <div class="mb-3 d-flex flex-wrap align-items-center gap-3">
+      <!-- Filtre Date -->
+      <div>
+        <label for="dateFilter" class="form-label mb-0 me-2">Date :</label>
+        <input id="dateFilter" type="date"
+               class="form-control d-inline-block filter-input"
+               [(ngModel)]="searchDate"
+               (change)="applyFilters()">
+      </div>
+
+      <!-- Filtre Statut -->
+      <div>
+        <label for="statusFilter" class="form-label mb-0 me-2">Statut :</label>
+        <select id="statusFilter"
+                class="form-select d-inline-block filter-input"
+                [(ngModel)]="searchStatus"
+                (change)="applyFilters()">
+          <option value="">-- Tous --</option>
+          <option value="pending">Pending</option>
+          <option value="prepared">Prepared</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <!-- Bouton reset -->
+      <button class="btn btn-outline-secondary btn-sm"
+              *ngIf="searchDate || searchStatus"
+              (click)="resetFilters()">Réinitialiser</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Lignes</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of filtered; trackBy: trackById">
+            <td>{{ c.id }}</td>
+            <td>{{ c.date_commande }}</td>
+            <td>
+              <span [class]="badgeClass(c.statut)">
+                {{ c.statut }}
+              </span>
+            </td>
+            <td>
+              <span class="badge bg-light text-dark rounded-pill px-3 py-2">
+                {{ c.lignes?.length }}
+              </span>
+            </td>
+            <td class="text-end fw-semibold">
+              {{ c.total | number:'1.0-0' }}
+            </td>
+            <td class="text-end">
+              <!-- Voir détails -->
+              <button class="btn btn-light btn-sm rounded-circle me-2"
+                      (click)="openDetailModal(c)" title="Voir détails">
+                <i class="bi bi-eye"></i>
+              </button>
+
+              <!-- Valider -->
+            <button class="btn btn-success btn-sm me-2 rounded-pill"
+                    (click)="validerCommande(c)">
+              <i class="bi bi-check-circle me-1"></i> Valider
+            </button>
+
+
+              <!-- Clôturer -->
+              <button class="btn btn-primary btn-sm rounded-pill me-2"
+                      (click)="cloturerCommande(c)">
+                <i class="bi bi-box-arrow-down me-1"></i> Clôturer
+              </button>
+
+              <!-- Annuler -->
+              <button class="btn btn-outline-danger btn-sm rounded-pill"
+                      (click)="updateStatut(c, 'cancelled')">
+                <i class="bi bi-x-circle me-1"></i> Annuler
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="filtered?.length === 0">
+            <td colspan="6" class="text-center text-muted py-4">
+              Aucune commande disponible.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Detail Modal ===================== -->
+<div #detailModal class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">📋 Détails de la commande #{{ selectedCommande?.id }}</h5>
+        <button type="button" class="btn-close" (click)="closeDetailModal()"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedCommande">
+        <p><strong>Date :</strong> {{ selectedCommande.date_commande }}</p>
+        <p><strong>Statut :</strong> {{ selectedCommande.statut }}</p>
+        <p><strong>Total :</strong> {{ selectedCommande.total | number:'1.0-0' }}</p>
+
+        <h6>🛒 Lignes de commande</h6>
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th>Article</th>
+              <th>Quantité</th>
+              <th>Prix unitaire</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let l of selectedCommande.lignes">
+              <td>{{ l.article?.nom }}</td>
+              <td>{{ l.quantite }}</td>
+              <td>{{ l.prix_unitaire | number:'1.0-0' }}</td>
+              <td>{{ (l.total ?? (l.quantite * l.prix_unitaire)) | number:'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-light" (click)="closeDetailModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>

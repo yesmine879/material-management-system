@@ -1,0 +1,51 @@
+<div class="container mt-3">
+  <h3 class="mb-4">📊 Dashboard Responsable</h3>
+
+  <!-- Stat Cards -->
+  <div class="row">
+    <div class="col-md-3" *ngFor="let card of statCards">
+      <div class="card text-center shadow-sm mb-3">
+        <div class="card-body">
+          <i [class]="card.icon" [style.color]="card.color" style="font-size: 2rem"></i>
+          <h5 class="mt-2">{{ card.title }}</h5>
+          <h3>{{ card.value }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Low Stock Articles -->
+  <div class="card shadow-sm mt-4">
+    <div class="card-header bg-warning text-dark">
+      ⚠️ Articles en rupture (stock < 5)
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Quantité</th>
+            <th>Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of lowStockArticles">
+            <td>{{ a.nom }}</td>
+            <td>{{ a.quantite_stock }}</td>
+            <td>{{ a.prix | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="card shadow-sm mt-4">
+    <div class="card-header">
+      📦 Répartition des articles par catégorie
+    </div>
+    <div class="card-body">
+      <canvas id="stockChart1"></canvas>
+    </div>
+  </div>
+</div>

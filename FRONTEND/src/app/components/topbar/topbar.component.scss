@@ -1,0 +1,100 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .left-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i {
+      font-size: 18px;
+      color: #1976d2;
+    }
+
+    h4 {
+      margin: 0;
+      font-weight: 600;
+      color: #1976d2;
+      font-size: 16px;
+    }
+  }
+
+  .right-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    .notifications {
+      position: relative;
+      cursor: pointer;
+
+      i {
+        font-size: 18px;
+        color: #555;
+        transition: color 0.2s;
+      }
+
+      &:hover i {
+        color: #1976d2;
+      }
+
+      .notif-badge {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        background: #e53935;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    .admin-name {
+      font-weight: 500;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      i {
+        color: #1976d2;
+        font-size: 14px;
+      }
+    }
+
+    .btn-logout {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+
+      i {
+        margin-right: 6px;
+      }
+
+      &:hover {
+        background-color: #c62828;
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+  }
+}

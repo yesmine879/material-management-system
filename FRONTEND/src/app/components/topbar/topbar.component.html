@@ -1,0 +1,26 @@
+<header class="topbar">
+  <!-- Section gauche -->
+  <div class="left-section">
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+    <h4>Gestion du Matériel Médical</h4>
+  </div>
+
+  <!-- Section droite -->
+  <div class="right-section">
+    <!-- Icône Notifications (اختيارية) -->
+    <div class="notifications" *ngIf="notificationsCount > 0">
+      <i class="fa-solid fa-bell"></i>
+      <span class="notif-badge">{{ notificationsCount }}</span>
+    </div>
+
+    <!-- Nom Admin -->
+    <span class="admin-name">
+      <i class="fa-solid fa-user-shield"></i> Admin
+    </span>
+
+    <!-- Bouton Logout -->
+    <button class="btn-logout" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+    </button>
+  </div>
+</header>

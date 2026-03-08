@@ -1,0 +1,56 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <!-- 👋 Titre -->
+    <h2 class="title">Welcome Back 👋</h2>
+    <p class="subtitle">Login to your account</p>
+
+    <!-- 🔐 Formulaire de connexion -->
+    <form (ngSubmit)="onLogin()">
+      <!-- ✉️ Email -->
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Email"
+        required
+      />
+
+      <!-- 🔑 Password -->
+      <input
+        type="password"
+        name="mot_de_passe"
+        [(ngModel)]="mot_de_passe"
+        placeholder="Password"
+        required
+      />
+
+      <!-- 🚨 Message d'erreur -->
+      <div *ngIf="errorMessage" class="text-danger mt-2">
+        {{ errorMessage }}
+      </div>
+
+      <!-- 🔘 Bouton de connexion -->
+      <button type="submit" class="btn-main mt-3" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <!-- 🌐 Login social -->
+    <div class="social-login">
+      <p>Or login with</p>
+      <div class="social-buttons">
+        <button class="social-btn" title="Login with Google">
+          <img src="assets/icons/image2.png" alt="Google" />
+        </button>
+        <button class="social-btn" title="Login with Facebook">
+          <img src="assets/icons/image 1.jpeg" alt="Facebook" />
+        </button>
+        <button class="social-btn" title="Login with LinkedIn">
+          <img src="assets/icons/image 3.png" alt="LinkedIn" />
+        </button>
+      </div>
+    </div>
+
+    
+  </div>
+</div>

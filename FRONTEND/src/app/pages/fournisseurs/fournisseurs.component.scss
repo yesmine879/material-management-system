@@ -1,0 +1,87 @@
+/* العنوان */
+h5 {
+  font-weight: 600;
+  color: #ff7b00; /* برتقالي */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .badge {
+    font-size: 0.8rem;
+    background: #6c757d;
+  }
+}
+
+/* جدول */
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+
+  thead {
+    background: #f8f9fa;
+    th {
+      font-weight: 600;
+      color: #333;
+    }
+  }
+
+  tbody tr:hover {
+    background: #fff3e6; /* برتقالي فاتح */
+  }
+}
+
+/* زر Add: أخضر مليان وصغير */
+.btn-success.btn-sm {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+
+  i {
+    font-size: 0.85rem;
+  }
+}
+
+/* زر Edit: outline أزرق */
+.btn-outline-primary.btn-sm {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+
+  i {
+    font-size: 0.85rem;
+  }
+
+  &:hover {
+    background: #007bff;
+    color: #fff;
+  }
+}
+
+/* زر Delete: outline أحمر */
+.btn-outline-danger.btn-sm {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+
+  i {
+    font-size: 0.85rem;
+  }
+
+  &:hover {
+    background: #dc3545;
+    color: #fff;
+  }
+}
+
+/* مودال */
+.modal-content {
+  border-radius: 10px;
+}
+.modal-header {
+  background: #ff7b00;
+  color: white;
+  border-radius: 10px 10px 0 0;
+}

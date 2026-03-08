@@ -1,0 +1,202 @@
+<!-- ================= Vue Catégories ================= -->
+<div *ngIf="!showArticles">
+  <!-- Header / Toolbar -->
+  <div class="page-head">
+    <div class="head-left">
+      <h1 class="title">
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        Catégories
+      </h1>
+      <span class="count-badge" aria-label="Nombre d'éléments">
+        {{ filtered.length }} / {{ categories.length }}
+      </span>
+    </div>
+
+    <div class="head-actions">
+      <div class="input-group search">
+        <span class="input-group-text">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </span>
+        <input class="form-control" type="text" placeholder="Rechercher..."
+               aria-label="Rechercher des catégories"
+               [(ngModel)]="search" (input)="applyFilter()" />
+        <button class="btn btn-outline-secondary" type="button"
+                (click)="search=''; applyFilter()" [disabled]="!search"
+                aria-label="Effacer la recherche" title="Effacer la recherche">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <button class="btn btn-success btn-add" type="button"
+              (click)="openAdd()" aria-label="Ajouter une catégorie" title="Ajouter une catégorie">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span>Ajouter Catégorie</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== Tableau Catégories ====== -->
+  <div class="card table-lined-shell">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 table-lined">
+        <thead>
+          <tr>
+            <th class="col-index">#</th>
+            <th>Nom</th>
+            <th class="col-desc">Description</th>
+            <th class="col-actions text-end">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Skeleton أثناء التحميل -->
+          <ng-container *ngIf="loading">
+            <tr *ngFor="let s of [1,2,3,4,5]">
+              <td><span class="placeholder-glow"><span class="placeholder col-6"></span></span></td>
+              <td><span class="placeholder-glow"><span class="placeholder col-8"></span></span></td>
+              <td><span class="placeholder-glow"><span class="placeholder col-10"></span></span></td>
+              <td class="text-end"><span class="placeholder-glow"><span class="placeholder col-4"></span></span></td>
+            </tr>
+          </ng-container>
+
+          <!-- البيانات -->
+          <tr *ngFor="let c of filtered; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td class="fw-600">{{ c.nom }}</td>
+            <td class="text-muted">
+              <span class="line-clamp-2" [title]="c.description || '—'">
+                {{ c.description || '—' }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="icon-btn" type="button" (click)="openEdit(c)"
+                      [attr.aria-label]="'Modifier la catégorie ' + c.nom" title="Modifier">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button class="icon-btn danger" type="button" (click)="confirmDelete(c)"
+                      [attr.aria-label]="'Supprimer la catégorie ' + c.nom" title="Supprimer">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <!-- 🆕 Voir Articles -->
+              <button class="icon-btn info" type="button" (click)="viewArticles(c)"
+                      [attr.aria-label]="'Voir articles de ' + c.nom" title="Voir Articles">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </button>
+            </td>
+          </tr>
+
+          <!-- Empty state -->
+          <tr *ngIf="!loading && filtered.length === 0">
+            <td colspan="4" class="p-4">
+              <div class="empty">
+                <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                <div class="empty-title">Aucune catégorie trouvée</div>
+                <div class="empty-text">
+                  Essayez un autre mot-clé ou ajoutez une nouvelle catégorie.
+                </div>
+                <div class="mt-2">
+                  <button class="btn btn-outline-secondary btn-sm" type="button"
+                          (click)="search=''; applyFilter()">Réinitialiser</button>
+                  <button class="btn btn-success btn-sm ms-2" type="button"
+                          (click)="openAdd()">Ajouter</button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Vue Articles d'une Catégorie ================= -->
+<div *ngIf="showArticles">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>
+      Articles de la catégorie: 
+      <span class="text-primary">{{ selectedCatName }}</span>
+    </h4>
+    <div class="d-flex align-items-center gap-3">
+      <!-- 🆕 compteur articles -->
+      <span class="badge bg-primary fs-6">
+        {{ articlesOfCat.length || 0 }} article(s)
+
+      </span>
+      <!-- Retour -->
+      <button class="btn btn-outline-secondary btn-sm" (click)="backToCategories()">
+        <i class="fa fa-arrow-left me-1"></i> Retour
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Quantité</th>
+            <th>Prix</th>
+            <th>Fournisseur</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of articlesOfCat; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ a.nom }}</td>
+            <td>{{ a.description || '—' }}</td>
+            <td>{{ a.quantite_stock }}</td>
+            <td>{{ a.prix | number:'1.2-2' }} </td>
+            <td>{{ a.fournisseur?.nom }}</td>
+          </tr>
+          <tr *ngIf="articlesOfCat.length === 0">
+            <td colspan="6" class="text-center text-muted py-3">
+              Aucun article trouvé
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Modal Add/Edit ================= -->
+<div class="modal fade" id="catModal" tabindex="-1" aria-hidden="true" aria-labelledby="catModalTitle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="catModalTitle" class="modal-title">
+          <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+          {{ isEdit ? 'Modifier Catégorie' : 'Ajouter Catégorie' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="cat-nom">Nom <span class="text-danger">*</span></label>
+            <input id="cat-nom" class="form-control" formControlName="nom" maxlength="120" placeholder="Ex: Matériel chirurgical" />
+            <div class="form-text text-danger" *ngIf="form.get('nom')?.invalid && form.get('nom')?.touched">
+              Nom requis (max 120).
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="cat-desc">Description</label>
+            <textarea id="cat-desc" class="form-control" rows="3" formControlName="description" maxlength="300" placeholder="Description..."></textarea>
+          </div>
+
+          <div class="text-end">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+              {{ isEdit ? 'Sauvegarder' : 'Ajouter' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

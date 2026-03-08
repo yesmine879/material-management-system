@@ -1,0 +1,44 @@
+<div class="sidebar1 bg-responsable text-white">
+  <div class="sidebar-header p-3">
+    <h5 class="m-0">Gestion du Stock</h5>
+    <small>(Responsable)</small>
+  </div>
+
+  <ul class="nav flex-column mt-3">
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="commandes"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-box-seam me-2"></i> Commandes
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="articles"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-archive me-2"></i> Articles
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link"
+         routerLink="fournisseurs"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-truck me-2"></i> Fournisseurs
+      </a>
+    </li>
+  </ul>
+</div>

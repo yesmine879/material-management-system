@@ -1,0 +1,106 @@
+<div class="container-fluid py-4">
+
+  <!-- ====== Stat Cards ====== -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3" *ngFor="let c of statCards">
+      <div class="card stat-card shadow-sm">
+        <div class="card-body d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="text-muted mb-1">{{ c.title }}</h6>
+            <h3 class="fw-bold">{{ c.value }}</h3>
+          </div>
+          <div class="icon-wrapper" [ngStyle]="{'background': c.color+'20', 'color': c.color}">
+            <i [class]="c.icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Charts ====== -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">📊 Commandes par statut</div>
+        <div class="card-body">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">📈 Commandes par mois</div>
+        <div class="card-body">
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Dernières Activités ====== -->
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">🛒 Dernières Commandes</div>
+        <div class="card-body table-responsive">
+          <table class="table table-sm table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of lastCommandes">
+                <td>{{ c.id }}</td>
+                <td>{{ c.date_commande }}</td>
+                <td>
+                  <span class="badge" [ngClass]="badgeClass(c.statut)">
+                    {{ c.statut }}
+                  </span>
+                </td>
+                <td>{{ c.total | number:'1.0-0' }}</td>
+              </tr>
+              <tr *ngIf="lastCommandes.length === 0">
+                <td colspan="4" class="text-center text-muted py-3">Aucune commande</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold">📦 Derniers Articles</div>
+        <div class="card-body table-responsive">
+          <table class="table table-sm table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nom</th>
+                <th>Stock</th>
+                <th>Prix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of lastArticles">
+                <td>{{ a.id }}</td>
+                <td>{{ a.nom }}</td>
+                <td>{{ a.quantite_stock }}</td>
+                <td>{{ a.prix | number:'1.0-0' }}</td>
+              </tr>
+              <tr *ngIf="lastArticles.length === 0">
+                <td colspan="4" class="text-center text-muted py-3">Aucun article</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

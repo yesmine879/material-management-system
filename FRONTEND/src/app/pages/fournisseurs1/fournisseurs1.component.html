@@ -1,0 +1,48 @@
+<div class="card shadow mt-3">
+  <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+    <h5 class="m-0">🚚 Liste des Fournisseurs</h5>
+    <!-- ✅ compteur -->
+    <span class="badge bg-light text-dark">Total: {{ count }}</span>
+  </div>
+
+  <div class="card-body">
+    <!-- ✅ Barre de recherche -->
+    <div class="input-group mb-3">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="form-control" placeholder="Rechercher un fournisseur..."
+             [(ngModel)]="searchTerm" (input)="applyFilter()">
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Nom</th>
+            <th>Adresse</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of filtered">
+            <td>{{ f.nom }}</td>
+            <td>{{ f.adresse || '-' }}</td>
+            <td>{{ f.telephone || '-' }}</td>
+            <td>{{ f.email || '-' }}</td>
+          </tr>
+          <tr *ngIf="!loading && filtered.length === 0">
+            <td colspan="4" class="text-center text-muted py-3">
+              Aucun fournisseur trouvé.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center p-3">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+  </div>
+</div>

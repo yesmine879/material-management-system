@@ -1,0 +1,22 @@
+.card {
+  border-radius: 12px;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.input-group {
+  max-width: 350px;
+
+  .form-control {
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+
+  .input-group-text {
+    border-radius: 20px 0 0 20px;
+    background: #f8f9fa;
+  }
+}

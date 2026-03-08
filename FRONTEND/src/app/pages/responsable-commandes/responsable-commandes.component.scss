@@ -1,0 +1,67 @@
+.card {
+  border-radius: 0.75rem;
+  border: none;
+  overflow: hidden;
+
+  .card-header {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .table thead th {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+    border-bottom: 2px solid #f0f0f0;
+    text-transform: uppercase;
+  }
+
+  .table tbody td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+  }
+
+  .table tbody tr:hover {
+    background-color: #fafafa;
+  }
+
+  .btn-sm {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.9rem;
+    font-weight: 500;
+    transition: 0.2s ease;
+  }
+
+  .btn-success {
+    background: #28a745;
+    border: none;
+  }
+
+  .btn-success:hover {
+    background: #218838;
+  }
+
+  .btn-outline-danger {
+    border-width: 1px;
+  }
+
+  .btn-outline-danger:hover {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .badge {
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-transform: capitalize;
+  }
+}
+
+/* ✅ filtre inputs */
+.filter-input {
+  max-width: 200px;
+}

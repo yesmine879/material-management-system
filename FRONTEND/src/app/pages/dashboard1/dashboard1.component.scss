@@ -1,0 +1,18 @@
+/* Table header smaller */
+.table th {
+  font-size: 0.9rem;  /* أصغر شوية */
+  font-weight: 600;
+  color: #333;
+}
+
+/* Table body */
+.table td {
+  font-size: 0.85rem; /* أصغر من header */
+  vertical-align: middle;
+}
+
+/* Card header */
+.card-header {
+  font-size: 1rem;
+  font-weight: 600;
+}

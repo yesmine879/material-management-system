@@ -1,0 +1,168 @@
+/* =============== Theme tokens (Style 1) =============== */
+:root{
+  --brand-1:#6366f1;           /* indigo */
+  --brand-2:#7c3aed;           /* violet */
+  --text:#0f172a;
+  --muted:#64748b;
+  --row-alt:#f6f7fb;           /* zebra */
+  --row-hover:#eef2ff;         /* hover */
+  --border-subtle:#e6e8f0;     /* subtle lines */
+  --head-text:#ffffff;
+  --shell-bg:#ffffff;
+  --shell-shadow:0 12px 34px rgba(24,39,75,.08);
+
+  --danger:#dc2626;
+  --danger-bg:#fee2e2;
+  --info:#2563eb;
+  --info-bg:#dbeafe;
+}
+
+/* =============== Mixins =============== */
+@mixin user-select($v){
+  -webkit-user-select:$v; -moz-user-select:$v; -ms-user-select:$v; user-select:$v;
+}
+@mixin lineClamp($n){
+  overflow:hidden; text-overflow:ellipsis; display:-webkit-box;
+  -webkit-box-orient:vertical; -webkit-line-clamp:$n; line-clamp:$n;
+}
+
+/* =============== Header / Toolbar =============== */
+.page-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-bottom:16px; flex-wrap:wrap;
+
+  .head-left{ display:flex; align-items:center; gap:12px; }
+
+  .title{
+    margin:0; color:var(--brand-1); font-weight:800;
+    display:flex; gap:8px; align-items:center;
+  }
+
+  .count-badge{
+    background:#eef2ff; color:#3730a3; border-radius:999px;
+    padding:4px 10px; font-size:.78rem; font-weight:600;
+  }
+
+  .head-actions{ display:flex; align-items:center; gap:10px; }
+  .search{ width: clamp(260px, 38vw, 460px); }
+
+  .btn-add{
+    display:inline-flex; align-items:center; gap:.5rem; border-radius:10px;
+    padding-inline:14px;
+    &:focus-visible{ outline:2px solid #6366f133; outline-offset:2px; }
+  }
+}
+
+/* =============== Table Shell (rounded + shadow) =============== */
+.table1-shell{
+  background:var(--shell-bg);
+  border:0; border-radius:16px; overflow:hidden;
+  box-shadow:var(--shell-shadow);
+}
+
+/* =============== Table Style 1 =============== */
+.table1{
+  width:100%; border-collapse:separate; border-spacing:0; margin:0;
+
+  /* Header gradient */
+  thead th{
+    background:linear-gradient(135deg, var(--brand-1), var(--brand-2));
+    color:var(--head-text); font-weight:700; letter-spacing:.2px;
+    border:0; padding:.95rem .9rem; vertical-align:middle;
+    position:sticky; top:0; z-index:1;
+    @include user-select(none);
+  }
+  thead th:first-child{ border-top-left-radius:12px; }
+  thead th:last-child { border-top-right-radius:12px; }
+
+  /* Body */
+  tbody td{
+    border:0;
+    border-bottom:1px solid var(--border-subtle);
+    color:var(--text);
+    padding:.95rem .9rem; vertical-align:middle;
+  }
+
+  /* Zebra + Hover */
+  tbody tr:nth-child(even) td{ background:var(--row-alt); }
+  tbody tr:hover td{ background:var(--row-hover); }
+
+  /* Last row radius */
+  tbody tr:last-child td:first-child{ border-bottom-left-radius:12px; }
+  tbody tr:last-child td:last-child { border-bottom-right-radius:12px; }
+}
+
+/* Columns sizes */
+.col-index{ width:64px; }
+.col-actions{ width:150px; }
+.col-desc{ width:52%; }
+
+/* Helpers */
+.fw-600{ font-weight:600; }
+.line-clamp-2{ @include lineClamp(2); }
+
+/* Icon buttons */
+.icon-btn{
+  width:38px; height:38px; border-radius:999px;
+  border:1px solid var(--border-subtle); background:#fff;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:all .15s ease; margin-left:6px;
+  i{ color:#0f172a; }
+  &:hover{ background:#f1f5f9; transform:translateY(-1px); }
+  &:active{ transform:translateY(0); }
+  &:focus-visible{ outline:2px solid #6366f133; outline-offset:2px; }
+  &[disabled]{ opacity:.6; pointer-events:none; }
+}
+.icon-btn.danger{
+  border-color:var(--danger-bg);
+  i{ color:var(--danger); }
+  &:hover{ background:#fff1f1; }
+}
+.icon-btn.info{
+  border-color:var(--info-bg);
+  i{ color:var(--info); }
+  &:hover{ background:#eff6ff; }
+}
+
+/* Empty state */
+.empty{
+  text-align:center; padding:28px 12px; color:var(--muted);
+  i{ font-size:28px; margin-bottom:8px; display:block; }
+  .empty-title{ font-weight:700; color:#0f172a; }
+  .empty-text{ font-size:.95rem; }
+}
+
+/* Search input polish */
+.input-group.search .form-control{ border-left:0; }
+.input-group.search .form-control:focus{
+  border-color:#c7d2fe; box-shadow:0 0 0 .2rem rgba(99,102,241,.15);
+}
+.input-group.search .input-group-text{ background:#fff; border-right:0; color:#9aa3af; }
+
+/* ================= Vue Articles ================= */
+.page-articles h4{
+  font-weight:700; color:var(--brand-2);
+}
+.page-articles table{
+  border-radius:12px; overflow:hidden;
+}
+.page-articles thead th{
+  background:var(--row-alt); color:var(--text); font-weight:600;
+}
+.page-articles tbody td{
+  padding:.8rem; vertical-align:middle;
+}
+
+/* 🆕 compteur style */
+.page-articles .badge{
+  padding:6px 14px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:.85rem;
+}
+
+/* Responsive */
+@media (max-width:576px){
+  .page-head .search{ width:100%; }
+  .col-desc{ width:auto; }
+}

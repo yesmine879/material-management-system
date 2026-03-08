@@ -1,0 +1,219 @@
+<div class="card shadow-sm">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <h5 class="m-0">📦 Commandes (Admin)</h5>
+    <button class="btn btn-success" (click)="openCreateModal()">+ Ajouter Commande</button>
+  </div>
+
+  <div class="card-body">
+    <!-- ✅ Filtres -->
+<div class="mb-3 d-flex flex-wrap align-items-center gap-3">
+
+  <!-- Filtre Date -->
+  <div>
+    <label for="dateFilter" class="form-label mb-0 me-2">Date :</label>
+    <input id="dateFilter" type="date"
+           class="form-control d-inline-block"
+           [(ngModel)]="searchDate"
+           (change)="applyFilters()">
+  </div>
+
+  <!-- Filtre Statut -->
+  <div>
+    <label for="statusFilter" class="form-label mb-0 me-2">Statut :</label>
+    <select id="statusFilter"
+            class="form-select d-inline-block"
+            [(ngModel)]="searchStatus"
+            (change)="applyFilters()">
+      <option value="">-- Tous --</option>
+      <option value="pending">Pending</option>
+      <option value="prepared">Prepared</option>
+      <option value="delivered">Delivered</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div>
+
+  <!-- Bouton Reset -->
+  <button class="btn btn-outline-secondary btn-sm"
+          *ngIf="searchDate || searchStatus"
+          (click)="resetFilters()">
+    Réinitialiser
+  </button>
+</div>
+
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border"></div>
+      <div class="mt-2">Chargement...</div>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="!loading">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Statut</th>
+              <th>Qte</th>
+              <th class="text-end">Total</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of filtered; trackBy: trackById">
+              <td>{{ c.id }}</td>
+              <td>{{ c.date_commande }}</td>
+              <td><span [class]="badgeClass(c.statut)">{{ c.statut || 'pending' }}</span></td>
+              <td>{{ c.lignes?.length || 0 }}</td>
+              <td class="text-end">{{ c.total | number:'1.0-0' }}</td>
+              <td class="text-end">
+                <button class="btn btn-light btn-sm rounded-circle me-1"
+                        (click)="openDetailModal(c)" title="Voir détails">
+                  <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn btn-light btn-sm rounded-circle"
+                        (click)="deleteCommande(c.id!)" title="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="filtered?.length === 0">
+              <td colspan="6" class="text-center text-muted py-4">Aucune commande trouvée.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Create Modal ===================== -->
+<div #createModal class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Créer une nouvelle commande</h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <form [formGroup]="form">
+          <!-- Date -->
+          <div class="mb-3">
+            <label class="form-label">Date de commande</label>
+            <input type="date" class="form-control" formControlName="date_commande">
+          </div>
+
+          <!-- Lignes -->
+          <div formArrayName="lignes">
+            <div class="row g-3 align-items-end mb-3"
+                 *ngFor="let lg of lignes.controls; let i = index"
+                 [formGroupName]="i">
+
+              <!-- Article -->
+              <div class="col-md-5">
+                <label class="form-label">Article</label>
+                <select class="form-select"
+                        formControlName="article_id"
+                        (change)="onArticleChange(i)">
+                  <option [ngValue]="null">-- Choisir --</option>
+                  <option *ngFor="let a of articles" [ngValue]="a.id">
+                    {{ a.nom }} — {{ a.prix | number:'1.0-0' }}
+                  </option>
+                </select>
+              </div>
+
+              <!-- Quantité -->
+              <div class="col-md-2">
+                <label class="form-label">Quantité</label>
+                <input type="number" class="form-control" min="1" formControlName="quantite">
+              </div>
+
+              <!-- Prix unitaire -->
+              <div class="col-md-3">
+                <label class="form-label">Prix unitaire</label>
+                <input type="number" class="form-control" min="0" formControlName="prix_unitaire">
+              </div>
+
+              <!-- Remove ligne -->
+              <div class="col-md-2 text-end">
+                <label class="form-label d-block">&nbsp;</label>
+                <button type="button" class="btn btn-outline-danger"
+                        (click)="removeLigne(i)" *ngIf="lignes.length > 1">×</button>
+              </div>
+
+              <div class="col-12">
+                <small class="text-muted">
+                  Sous-total: {{ sousTotal(i) | number:'1.0-0' }}
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ajouter ligne -->
+          <button type="button" class="btn btn-outline-primary" (click)="addLigne()">
+            + Ajouter une ligne
+          </button>
+
+          <!-- Total -->
+          <div class="mt-4 fs-5">
+            Total: <strong>{{ grandTotal() | number:'1.0-0' }}</strong>
+          </div>
+
+          <div *ngIf="errorMsg" class="alert alert-danger mt-3">{{ errorMsg }}</div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-light" (click)="closeModal()">Annuler</button>
+        <button class="btn btn-success" [disabled]="saving" (click)="saveCommande()">
+          {{ saving ? 'Saving...' : 'Enregistrer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Detail Modal ===================== -->
+<div #detailModal class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Détails de la commande #{{ selectedCommande?.id }}</h5>
+        <button type="button" class="btn-close" (click)="closeDetailModal()"></button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="selectedCommande">
+          <p><strong>Date:</strong> {{ selectedCommande.date_commande }}</p>
+          <p><strong>Statut:</strong> {{ selectedCommande.statut }}</p>
+          <p><strong>Total:</strong> {{ selectedCommande.total | number:'1.0-0' }}</p>
+
+          <h6>Lignes de commande</h6>
+          <table class="table table-sm table-striped">
+            <thead>
+              <tr>
+                <th>Article</th>
+                <th>Quantité</th>
+                <th>Prix unitaire</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let l of selectedCommande.lignes">
+                <td>{{ l.article?.nom }}</td>
+                <td>{{ l.quantite }}</td>
+                <td>{{ l.prix_unitaire | number:'1.0-0' }}</td>
+                <td>{{ (l.total ?? (l.quantite * l.prix_unitaire)) | number:'1.0-0' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-light" (click)="closeDetailModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
